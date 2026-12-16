@@ -1,8 +1,8 @@
 // Offline support for the web version: every file is kept on the device after the first visit.
-const CACHE = 'qasas-v2';
+const CACHE = 'qasas-v3';
 const CORE = ['./', 'index.html', 'config.js', 'words.js', 'sync.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
-  'fonts/inter-latin-400-normal.woff2', 'fonts/inter-latin-600-normal.woff2', 'fonts/inter-latin-700-normal.woff2',
-  'fonts/literata-latin-400-normal.woff2', 'fonts/literata-latin-400-italic.woff2', 'fonts/literata-latin-600-normal.woff2', 'content/manifest.json'];
+  'fonts/chivo-latin-400-normal.woff2', 'fonts/chivo-latin-500-normal.woff2', 'fonts/chivo-latin-700-normal.woff2', 'fonts/chivo-mono-latin-400-normal.woff2', 'fonts/chivo-mono-latin-500-normal.woff2',
+'content/manifest.json'];
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(CACHE);
   await c.addAll(CORE);

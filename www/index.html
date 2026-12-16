@@ -5,22 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Qasas Vocabulary</title>
 <meta name="claude:search" content="A vocabulary trainer for the Word Smart I and II word lists, starting with the SAT and GRE Hit Parade. Words are introduced inside short retellings of prophet stories, then drilled with shuffled multiple-choice, matching and fill-in-the-blank exercises with spaced repetition. It has 7, 14, 20, 30 and 60 day plans, tracks covered, mastered and weak words, and syncs between devices. Similar to a flashcard or SRS app.">
-<meta name="theme-color" content="#0b5a50">
+<meta name="theme-color" content="#0f0f0f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
-@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:Literata;font-weight:400;font-display:swap;src:url(fonts/literata-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Literata;font-weight:400;font-style:italic;font-display:swap;src:url(fonts/literata-latin-400-italic.woff2) format("woff2")}
-@font-face{font-family:Literata;font-weight:600;font-display:swap;src:url(fonts/literata-latin-600-normal.woff2) format("woff2")}
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#16201d,#e6eeeb);--mut:light-dark(#5b6b66,#93a39e);--line:light-dark(#dfe7e4,#26302d);--soft:light-dark(#eef5f2,#17211e);--pri:light-dark(#0b5a50,#5cc4b2);--pri-ink:light-dark(#ffffff,#08201c);--acc:light-dark(#cc3f24,#ff7a5c);--ok:light-dark(#137a43,#57d38c);--bad:light-dark(#c0322a,#ff6b61);--hl:light-dark(#fff1c9,#3a3214)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@font-face{font-family:Chivo;font-weight:400;font-display:swap;src:url(fonts/chivo-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Chivo;font-weight:500;font-display:swap;src:url(fonts/chivo-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Chivo;font-weight:700;font-display:swap;src:url(fonts/chivo-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Chivo Mono";font-weight:400;font-display:swap;src:url(fonts/chivo-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Chivo Mono";font-weight:500;font-display:swap;src:url(fonts/chivo-mono-latin-500-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#0f0f0f;--ink:#ffffff;--mut:#8f8f8f;--line:#2a2a2a;--soft:#1a1a1a;--pri:#dafa9c;--pri-ink:#0f0f0f;--acc:#dafa9c;--learn:#6f7d52;--ok:#9fe07a;--bad:#ff7a66;--hl:rgba(218,250,156,.13);--fd:"Chivo",system-ui,sans-serif;--fm:"Chivo Mono",ui-monospace,Menlo,monospace;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fd);overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--fd);font-weight:600;line-height:1.1;margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .wrap{max-width:860px;margin:0 auto;padding:0 18px}
@@ -54,7 +52,7 @@ nav button[aria-current=page]{color:var(--pri)}
 section.view{padding:22px 0 30px}
 .hero{background:var(--soft);border-radius:20px;padding:22px;display:grid;gap:16px}
 .hero h2{font-size:clamp(28px,6vw,40px)}
-.big{font:700 clamp(40px,10vw,64px)/1 Inter,sans-serif;color:var(--pri)}
+.big{font:700 clamp(40px,10vw,64px)/1 var(--fd);color:var(--pri)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:18px}
 .stat{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .stat b{display:block;font-size:26px;line-height:1.2}
@@ -88,7 +86,7 @@ h3.sec{font-size:22px;margin:28px 0 10px}
   <div class="stats" id="tStats"></div>
   <h3 class="sec">Coverage</h3>
   <div class="bar" id="covBar"></div>
-  <div class="legend"><span><i style="background:var(--pri)"></i>Mastered</span><span><i style="background:var(--acc)"></i>Learning</span><span><i style="background:var(--line)"></i>Not started</span></div>
+  <div class="legend"><span><i style="background:var(--pri)"></i>Mastered</span><span><i style="background:var(--learn)"></i>Learning</span><span><i style="background:var(--line)"></i>Not started</span></div>
   <div id="groups" style="margin-top:12px"></div>
   <h3 class="sec">Words you keep missing</h3>
   <div class="chips" id="weak"></div>
@@ -99,7 +97,7 @@ h3.sec{font-size:22px;margin:28px 0 10px}
 .scard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
 .scard .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:700;color:var(--pri)}
 .scard.done .n{background:var(--pri);color:var(--pri-ink)}
-.scard b{display:block;font-family:Literata,serif;font-size:18px}
+.scard b{display:block;font-family:var(--fd);font-size:18px}
 .next{border:2px dashed var(--pri);border-radius:18px;padding:18px;display:grid;gap:12px}
 .gen{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:14px}
 .spin{width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--pri);border-radius:50%;animation:sp 1s linear infinite}
@@ -122,10 +120,10 @@ h3.sec{font-size:22px;margin:28px 0 10px}
 <style>
 .reader{max-width:680px;margin:0 auto}
 .reader h2{font-size:clamp(28px,6vw,40px);margin:10px 0 4px}
-.story p{font:19px/1.75 Literata,Georgia,serif;margin:0 0 1.05em}
+.story p{font:19px/1.75 var(--fd);margin:0 0 1.05em}
 .tw{border:0;background:var(--hl);border-radius:5px;padding:0 3px;font:inherit;font-weight:600;color:inherit;border-bottom:2px solid var(--acc)}
 .tw.known{background:transparent;border-bottom-color:var(--pri)}
-.moral{border-left:4px solid var(--pri);padding:6px 14px;font-style:italic;color:var(--mut);font-family:Literata,serif}
+.moral{border-left:4px solid var(--pri);padding:6px 14px;font-style:italic;color:var(--mut);font-family:var(--fd)}
 .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:18px 0}
 .wcell{border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;background:var(--bg)}
 .wcell b{display:block}
@@ -150,7 +148,7 @@ h3.sec{font-size:22px;margin:28px 0 10px}
 .qprog{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:18px}
 .qprog span{display:block;height:100%;background:var(--pri);transition:width .3s}
 .qkind{font-size:13px;font-weight:600;color:var(--pri)}
-.qtext{font:600 clamp(24px,5.5vw,34px)/1.2 Literata,serif;margin:8px 0 18px;overflow-wrap:anywhere}
+.qtext{font:600 clamp(24px,5.5vw,34px)/1.2 var(--fd);margin:8px 0 18px;overflow-wrap:anywhere}
 .qtext.sent{font-size:20px;font-weight:400;line-height:1.6}
 .qtext .bn{font-family:system-ui,sans-serif}
 .opts{display:grid;gap:10px}
@@ -158,7 +156,7 @@ h3.sec{font-size:22px;margin:28px 0 10px}
 .opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
 .opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
 .fb{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--soft)}
-.fb b.w{font-family:Literata,serif;font-size:20px}
+.fb b.w{font-family:var(--fd);font-size:20px}
 .match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px}
 .match div{display:grid;gap:8px;align-content:start}
 .match .opt{font-size:15px;min-height:48px}
@@ -167,7 +165,7 @@ h3.sec{font-size:22px;margin:28px 0 10px}
 .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
 .mode{text-align:left;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);display:grid;gap:4px}
 .mode b{font-size:18px}
-.mode .c{font:700 28px/1 Inter,sans-serif;color:var(--pri)}
+.mode .c{font:700 28px/1 var(--fd);color:var(--pri)}
 </style>
 <section class="view" id="v-practice" hidden>
   <div id="pHome">
@@ -207,7 +205,7 @@ h3.sec{font-size:22px;margin:28px 0 10px}
 <style>
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
 .plan{border:1.5px solid var(--line);border-radius:16px;padding:16px;text-align:left;background:var(--bg)}
-.plan b{display:block;font:700 30px/1 Inter,sans-serif}
+.plan b{display:block;font:700 30px/1 var(--fd)}
 .plan[aria-pressed=true]{border-color:var(--pri);background:var(--soft);box-shadow:0 0 0 2px var(--pri)}
 .field{display:grid;gap:6px;margin:16px 0}
 .field input,.field select,.field textarea{min-height:46px;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit}
@@ -254,13 +252,13 @@ h3.sec{font-size:22px;margin:28px 0 10px}
 .sheet{background:var(--bg);width:100%;max-width:620px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom))}
 @media(min-width:700px){.scrim{align-items:center}.sheet{border-radius:22px}}
 .sh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.sh-w{font:600 34px/1.1 Literata,serif}
+.sh-w{font:600 34px/1.1 var(--fd)}
 .say{width:48px;height:48px;border-radius:50%;border:0;background:var(--pri);color:var(--pri-ink);display:grid;place-items:center;flex:none}
 .say svg{width:22px;height:22px}
 .sh-bn{font:600 24px/1.4 system-ui,sans-serif;color:var(--acc);margin:12px 0 4px}
 .sh-def{font-size:18px;margin:4px 0 12px}
 .sh h4{margin:16px 0 8px;font-size:13px;color:var(--mut);font-weight:600}
-.sh ol{margin:0;padding-left:20px;display:grid;gap:6px;font-family:Literata,serif;font-size:17px}
+.sh ol{margin:0;padding-left:20px;display:grid;gap:6px;font-family:var(--fd);font-size:17px}
 .syn{background:var(--soft)}
 .ant{background:color-mix(in srgb,var(--acc) 10%,var(--bg))}
 </style>
@@ -273,6 +271,75 @@ h3.sec{font-size:22px;margin:28px 0 10px}
   <button class="btn pri" id="wStart" style="width:100%">Start</button>
 </div></div>
 
+<style>
+/* Theme: soot and lime (dealt palette), Chivo + Chivo Mono (dealt pairing), solid buttons */
+body{font-family:var(--fd);letter-spacing:-.005em}
+h1,h2,h3{font-weight:400;letter-spacing:-.03em}
+header{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+header h1{font-size:20px;letter-spacing:-.02em}
+header h1::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--pri);margin-right:10px;vertical-align:2px}
+#sync{font-family:var(--fm);font-size:12px;color:var(--mut)}
+#sync i{background:var(--pri)}
+nav{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px)}
+nav button{font-weight:500}
+nav button[aria-current=page]{color:var(--pri)}
+.mut{color:var(--mut)}
+.btn{border-radius:10px;font-weight:500;border:1px solid var(--line);background:var(--soft);color:var(--ink);transition:transform 150ms var(--ease),background-color 150ms var(--ease),border-color 150ms var(--ease)}
+.btn.pri{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.btn.ghost{background:transparent;border-color:var(--line)}
+@media (hover:hover) and (pointer:fine){
+ .btn:not(:disabled):hover{transform:translateY(-1px);border-color:#3a3a3a}
+ .btn.pri:not(:disabled):hover{background:color-mix(in srgb,var(--pri) 86%,var(--ink))}
+ .scard:hover,.mode:not(:disabled):hover,.plan:hover,.wcell:hover,.stat:hover{transform:translateY(-2px);border-color:#3a3a3a}
+ .wr:hover b{color:var(--pri)}
+ .chip:hover{border-color:#3a3a3a}
+}
+.btn:not(:disabled):active{transform:translateY(1px) scale(.985);transition-duration:90ms}
+.scard,.mode,.plan,.wcell,.stat,.opt{transition:transform 180ms var(--ease),border-color 180ms var(--ease),background-color 150ms var(--ease)}
+.hero{background:var(--soft);border:1px solid var(--line);border-radius:18px}
+.hero h2{font-size:clamp(28px,6vw,44px)}
+.big{font-family:var(--fm);font-weight:400;letter-spacing:-.04em;color:var(--pri)}
+#tDue{color:var(--ink)!important}
+#tPhase{font-family:var(--fm);font-size:12px;text-transform:none;color:var(--mut)}
+.stat{background:var(--soft);border-color:var(--line)}
+.stat b{font-family:var(--fm);font-weight:400;letter-spacing:-.03em}
+.bar{background:#262626}
+.grp span:last-child,.n,#pCount,.qkind{font-family:var(--fm)}
+.chip{background:var(--soft);border-color:var(--line);color:var(--ink)}
+.chip small{color:var(--bad)}
+.chip[aria-pressed=true]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.scard,.mode,.plan,.wcell{background:var(--soft);border-color:var(--line)}
+.scard .n{background:#262626;color:var(--pri);font-size:14px}
+.scard.done .n{background:var(--pri);color:var(--pri-ink)}
+.next{border:1px solid var(--line);background:linear-gradient(var(--soft),var(--soft));border-left:3px solid var(--pri)}
+.story p{font-family:var(--fd);font-size:19px;line-height:1.75;color:#e9e9e9}
+.tw{background:var(--hl);color:var(--ink);border-bottom:2px solid var(--pri);font-weight:500;transition:background-color 150ms var(--ease)}
+.tw:hover{background:rgba(218,250,156,.24)}
+.tw.known{background:transparent;border-bottom-color:var(--learn)}
+.moral{border-left-color:var(--pri);color:#cfcfcf;font-style:normal}
+.qkind{color:var(--pri);font-size:12px}
+.qtext{font-weight:400;letter-spacing:-.02em}
+.opt{background:var(--soft);border-color:var(--line);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.opt:not(:disabled):hover{border-color:#4a4a4a;transform:translateY(-1px)}}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 24%,var(--soft))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 22%,var(--soft))}
+.match .sel{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri)}
+.fb{background:#151515;border:1px solid var(--line)}
+.qprog span{background:var(--pri)}
+.pill{background:#262626;color:var(--mut);font-family:var(--fm);font-weight:400}
+.pill.l{background:#2b3220;color:#c7dc92}
+.pill.m{background:var(--pri);color:var(--pri-ink)}
+.sheet{background:#141414;border:1px solid var(--line)}
+.say{background:var(--pri);color:var(--pri-ink)}
+.sh-bn{color:var(--pri)}
+.syn{background:#202020}.ant{background:#2a1d1a}
+.tools input,.field input,.field select,.field textarea{background:var(--soft);border-color:var(--line);color:var(--ink)}
+.card{background:var(--soft);border-color:var(--line)}
+.plan[aria-pressed=true]{background:#1f2416;border-color:var(--pri);box-shadow:0 0 0 1px var(--pri)}
+.plan b{font-family:var(--fm);font-weight:400}
+.danger{border-color:var(--bad);color:var(--bad);background:transparent}
+.spin{border-color:#333;border-top-color:var(--pri)}
+</style>
 <nav><div class="wrap" id="nav"></div></nav>
 
 <script src="config.js"></script>
@@ -479,7 +546,7 @@ function renderToday(){
   let L=0,M=0;for(const[w,p]of Object.entries(S.prog))if(IDX.has(w))p.s===2?M++:L++;
   const T=WORDS.length;
   $('#tStats').innerHTML=[[L+M,'words covered'],[T-L-M,'not yet covered'],[M,'mastered'],[lg.a?Math.round(lg.c/lg.a*100)+'%':'–',`accuracy today (${lg.a} answers)`]].map(([b,s])=>`<div class="stat"><b>${b}</b><span class="mut">${s}</span></div>`).join('');
-  const bar=(m,l,t)=>`<span style="width:${m/t*100}%;background:var(--pri)"></span><span style="width:${l/t*100}%;background:var(--acc)"></span>`;
+  const bar=(m,l,t)=>`<span style="width:${m/t*100}%;background:var(--pri)"></span><span style="width:${l/t*100}%;background:var(--learn)"></span>`;
   $('#covBar').innerHTML=bar(M,L,T||1);
   $('#groups').innerHTML=GROUPS.map((g,i)=>{const ws=WORDS.filter(o=>o.g===i);if(!ws.length)return'';let m=0,l=0;for(const o of ws){const s=status(o.w);s===2?m++:s===1&&l++}return`<div class="grp"><span>${esc(g)}</span><div class="bar">${bar(m,l,ws.length)}</div><span class="mut">${m+l}/${ws.length}</span></div>`}).join('');
   const weak=Object.entries(S.prog).filter(([,p])=>p.x>0).sort((a,b)=>(b[1].x-b[1].r*.3)-(a[1].x-a[1].r*.3)).slice(0,16);
