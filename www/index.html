@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qasas Vocabulary</title>
+<meta name="claude:search" content="A vocabulary trainer for the Word Smart I and II word lists, starting with the SAT and GRE Hit Parade. Words are introduced inside short retellings of prophet stories, then drilled with shuffled multiple-choice, matching and fill-in-the-blank exercises with spaced repetition. It has 7, 14, 20, 30 and 60 day plans, tracks covered, mastered and weak words, and syncs between devices. Similar to a flashcard or SRS app.">
+<meta name="theme-color" content="#0b5a50">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Literata;font-weight:400;font-display:swap;src:url(fonts/literata-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Literata;font-weight:400;font-style:italic;font-display:swap;src:url(fonts/literata-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:Literata;font-weight:600;font-display:swap;src:url(fonts/literata-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#16201d,#e6eeeb);--mut:light-dark(#5b6b66,#93a39e);--line:light-dark(#dfe7e4,#26302d);--soft:light-dark(#eef5f2,#17211e);--pri:light-dark(#0b5a50,#5cc4b2);--pri-ink:light-dark(#ffffff,#08201c);--acc:light-dark(#cc3f24,#ff7a5c);--ok:light-dark(#137a43,#57d38c);--bad:light-dark(#c0322a,#ff6b61);--hl:light-dark(#fff1c9,#3a3214)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.btn{min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.btn.pri{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.btn.ghost{background:var(--soft);border-color:transparent}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mut{color:var(--mut);font-size:14px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--pri);color:var(--pri-ink)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:58px;gap:12px}
+header h1{font-size:22px}
+#sync{font-size:13px;opacity:.9;display:flex;align-items:center;gap:6px}
+#sync i{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--line);z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0}
+nav button{border:0;background:none;min-height:60px;font-size:13px;font-weight:600;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav button svg{width:22px;height:22px}
+nav button[aria-current=page]{color:var(--pri)}
+</style>
+<header><div class="wrap"><h1>Qasas Vocabulary</h1><span id="sync"><i></i><span id="syncT">Starting…</span></span></div></header>
+
+<style>
+section.view{padding:22px 0 30px}
+.hero{background:var(--soft);border-radius:20px;padding:22px;display:grid;gap:16px}
+.hero h2{font-size:clamp(28px,6vw,40px)}
+.big{font:700 clamp(40px,10vw,64px)/1 Inter,sans-serif;color:var(--pri)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:18px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:26px;line-height:1.2}
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;display:flex}
+.bar span{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.grp{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+h3.sec{font-size:22px;margin:28px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:500}
+.chip small{color:var(--bad);font-weight:700;margin-left:4px}
+.chip[aria-pressed=true]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+</style>
+<main class="wrap">
+<section class="view" id="v-today">
+  <div class="hero">
+    <div><span class="mut" id="tPhase">Day 1 of 20 · Learning phase</span>
+    <h2 id="tHead">Today: learn new words</h2></div>
+    <div class="row" style="align-items:flex-end;gap:24px">
+      <div><div class="big" id="tDone">0</div><span class="mut" id="tGoal">of 0 new words today</span></div>
+      <div><div class="big" id="tDue" style="color:var(--acc)">0</div><span class="mut">reviews due now</span></div>
+    </div>
+    <div class="bar" aria-label="Today's new-word goal"><span id="tGoalBar" style="width:0;background:var(--pri)"></span></div>
+    <div class="row">
+      <button class="btn pri" id="goStory">Continue with the next story</button>
+      <button class="btn" id="goDue">Practise due words</button>
+      <button class="btn ghost" id="goFree">Free practice</button>
+    </div>
+  </div>
+  <div class="stats" id="tStats"></div>
+  <h3 class="sec">Coverage</h3>
+  <div class="bar" id="covBar"></div>
+  <div class="legend"><span><i style="background:var(--pri)"></i>Mastered</span><span><i style="background:var(--acc)"></i>Learning</span><span><i style="background:var(--line)"></i>Not started</span></div>
+  <div id="groups" style="margin-top:12px"></div>
+  <h3 class="sec">Words you keep missing</h3>
+  <div class="chips" id="weak"></div>
+</section>
+
+<style>
+.slist{display:grid;gap:10px;margin-top:16px}
+.scard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
+.scard .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:700;color:var(--pri)}
+.scard.done .n{background:var(--pri);color:var(--pri-ink)}
+.scard b{display:block;font-family:Literata,serif;font-size:18px}
+.next{border:2px dashed var(--pri);border-radius:18px;padding:18px;display:grid;gap:12px}
+.gen{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:14px}
+.spin{width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--pri);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.err{color:var(--bad);font-size:14px}
+</style>
+<section class="view" id="v-stories" hidden>
+  <h2 style="font-size:32px">Stories</h2>
+  <p class="mut">All stories are stored in the app, so they work offline. Each story retells an episode from the lives of the prophets and carries a set of new words. Tap any highlighted word to hear it and see its meaning.</p>
+  <div class="next" id="nextBox">
+    <div><b id="nextTitle">Next story</b><div class="mut" id="nextWords"></div></div>
+    <div class="row">
+      <button class="btn pri" id="openNext">Read the next story</button>
+      <button class="btn ghost" id="openNextCards">Study its words as cards</button>
+    </div>
+  </div>
+  <div class="slist" id="slist"></div>
+</section>
+
+<style>
+.reader{max-width:680px;margin:0 auto}
+.reader h2{font-size:clamp(28px,6vw,40px);margin:10px 0 4px}
+.story p{font:19px/1.75 Literata,Georgia,serif;margin:0 0 1.05em}
+.tw{border:0;background:var(--hl);border-radius:5px;padding:0 3px;font:inherit;font-weight:600;color:inherit;border-bottom:2px solid var(--acc)}
+.tw.known{background:transparent;border-bottom-color:var(--pri)}
+.moral{border-left:4px solid var(--pri);padding:6px 14px;font-style:italic;color:var(--mut);font-family:Literata,serif}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:18px 0}
+.wcell{border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;background:var(--bg)}
+.wcell b{display:block}
+</style>
+<section class="view" id="v-reader" hidden>
+  <div class="reader">
+    <button class="btn ghost" id="backStories">← All stories</button>
+    <p class="mut" id="rMeta" style="margin:16px 0 0"></p>
+    <h2 id="rTitle"></h2>
+    <p class="mut" id="rKind"></p>
+    <div class="story" id="rBody"></div>
+    <p class="moral" id="rMoral"></p>
+    <h3 class="sec">Words in this story</h3>
+    <div class="wgrid" id="rWords"></div>
+    <div class="row" id="rActions"></div>
+  </div>
+</section>
+
+<style>
+.qbox{max-width:640px;margin:0 auto}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.qprog{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:18px}
+.qprog span{display:block;height:100%;background:var(--pri);transition:width .3s}
+.qkind{font-size:13px;font-weight:600;color:var(--pri)}
+.qtext{font:600 clamp(24px,5.5vw,34px)/1.2 Literata,serif;margin:8px 0 18px;overflow-wrap:anywhere}
+.qtext.sent{font-size:20px;font-weight:400;line-height:1.6}
+.qtext .bn{font-family:system-ui,sans-serif}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;min-height:54px;padding:12px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);font-size:17px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--soft)}
+.fb b.w{font-family:Literata,serif;font-size:20px}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px}
+.match div{display:grid;gap:8px;align-content:start}
+.match .opt{font-size:15px;min-height:48px}
+.match .sel{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri)}
+.match .opt:disabled{opacity:.55}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.mode{text-align:left;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);display:grid;gap:4px}
+.mode b{font-size:18px}
+.mode .c{font:700 28px/1 Inter,sans-serif;color:var(--pri)}
+</style>
+<section class="view" id="v-practice" hidden>
+  <div id="pHome">
+    <h2 style="font-size:32px">Practice</h2>
+    <p class="mut">Questions mix meanings, Bangla, synonyms, opposites, fill-in-the-blank and matching. Options are shuffled every time. A word you miss comes back a few questions later and more often in later sessions; three correct answers at least 3 hours apart, with no miss in between, mark it as mastered.</p>
+    <div class="modes" id="modes"></div>
+  </div>
+  <div class="qbox" id="pRun" hidden>
+    <div class="qtop"><button class="btn ghost" id="pQuit">End session</button><span class="mut" id="pCount"></span></div>
+    <div class="qprog"><span id="pBar" style="width:0"></span></div>
+    <div id="pQ"></div>
+  </div>
+  <div class="qbox" id="pEnd" hidden></div>
+</section>
+
+<style>
+.tools{display:grid;gap:10px;margin:14px 0}
+.tools input{width:100%;min-height:46px;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.wl{display:grid}
+.wr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 4px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+.wr b{font-weight:600;font-size:17px}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--line);color:var(--mut);white-space:nowrap}
+.pill.l{background:color-mix(in srgb,var(--acc) 18%,var(--bg));color:var(--acc)}
+.pill.m{background:color-mix(in srgb,var(--pri) 18%,var(--bg));color:var(--pri)}
+</style>
+<section class="view" id="v-words" hidden>
+  <h2 style="font-size:32px">All words</h2>
+  <div class="tools">
+    <input id="wSearch" type="search" placeholder="Search a word, meaning or Bangla" autocomplete="off">
+    <div class="chips" id="wFilters"></div>
+  </div>
+  <p class="mut" id="wCount"></p>
+  <div class="wl" id="wList"></div>
+  <button class="btn ghost" id="wMore" hidden style="margin-top:12px">Show more</button>
+</section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.plan{border:1.5px solid var(--line);border-radius:16px;padding:16px;text-align:left;background:var(--bg)}
+.plan b{display:block;font:700 30px/1 Inter,sans-serif}
+.plan[aria-pressed=true]{border-color:var(--pri);background:var(--soft);box-shadow:0 0 0 2px var(--pri)}
+.field{display:grid;gap:6px;margin:16px 0}
+.field input,.field select,.field textarea{min-height:46px;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit}
+.danger{border-color:var(--bad);color:var(--bad)}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:18px}
+</style>
+<section class="view" id="v-plan" hidden>
+  <h2 style="font-size:32px">Your plan</h2>
+  <p class="mut">Pick how many days you have. About three quarters of the days introduce new words; the rest are for practice only. You can always learn more than the daily goal.</p>
+  <div class="plans" id="plans"></div>
+  <p id="planSum"></p>
+  <div class="field"><label for="startDate">Plan start date</label><input type="date" id="startDate"></div>
+  <div class="card" id="acct">
+    <b>Sync between phone and laptop</b>
+    <p class="mut" id="syncInfo"></p>
+    <div id="acctOut">
+      <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username"></div>
+      <div class="field"><label for="pass">Password (at least 6 characters)</label><input id="pass" type="password" autocomplete="current-password"></div>
+      <div class="row"><button class="btn pri" id="signIn">Sign in</button><button class="btn" id="signUp">Create account</button><button class="btn ghost" id="forgot">Forgot password</button></div>
+      <p class="mut" id="acctMsg"></p>
+    </div>
+    <div id="acctIn" hidden><p id="acctWho"></p><button class="btn" id="signOut">Sign out</button></div>
+    <details style="margin-top:14px"><summary class="mut">Sync settings (Firebase)</summary>
+      <div class="field"><label for="fbcfg">Firebase config. Paste the firebaseConfig block from the Firebase console, only if the app says sync is not set up.</label><textarea id="fbcfg" rows="5"></textarea></div>
+      <button class="btn" id="saveCfg">Save and restart</button>
+    </details>
+  </div>
+  <div class="card">
+    <b>App content</b>
+    <p class="mut" id="contentInfo"></p>
+    <button class="btn" id="checkUpd">Check for new content</button>
+  </div>
+  <div class="card">
+    <b>Start over</b>
+    <p class="mut">Clears your progress on every device. Stories stay in the app.</p>
+    <button class="btn danger" id="reset">Reset progress</button>
+    <div class="row" id="resetConfirm" hidden style="margin-top:10px"><span>Reset all progress?</span><button class="btn danger" id="resetYes">Yes, reset</button><button class="btn" id="resetNo">Cancel</button></div>
+  </div>
+</section>
+</main>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgb(0 0 0 / .45);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:620px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.scrim{align-items:center}.sheet{border-radius:22px}}
+.sh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sh-w{font:600 34px/1.1 Literata,serif}
+.say{width:48px;height:48px;border-radius:50%;border:0;background:var(--pri);color:var(--pri-ink);display:grid;place-items:center;flex:none}
+.say svg{width:22px;height:22px}
+.sh-bn{font:600 24px/1.4 system-ui,sans-serif;color:var(--acc);margin:12px 0 4px}
+.sh-def{font-size:18px;margin:4px 0 12px}
+.sh h4{margin:16px 0 8px;font-size:13px;color:var(--mut);font-weight:600}
+.sh ol{margin:0;padding-left:20px;display:grid;gap:6px;font-family:Literata,serif;font-size:17px}
+.syn{background:var(--soft)}
+.ant{background:color-mix(in srgb,var(--acc) 10%,var(--bg))}
+</style>
+<div class="scrim" id="scrim" hidden><div class="sheet sh" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shW"></div></div>
+
+<div class="scrim" id="welcome" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+  <h2 id="wTitle" style="font-size:30px">How many days do you have?</h2>
+  <p class="mut">The Hit Parade words come first, then the rest of Word Smart I and II. You can change this any time in Plan.</p>
+  <div class="plans" id="wPlans"></div>
+  <button class="btn pri" id="wStart" style="width:100%">Start</button>
+</div></div>
+
+<nav><div class="wrap" id="nav"></div></nav>
+
+<script src="config.js"></script>
+<script src="words.js"></script>
+<script src="sync.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const H=3600e3,DAY=24*H;
+const todayStr=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parseDay=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const dayStart=()=>{const d=new Date();d.setHours(0,0,0,0);return+d};
+const GROUPS=['Hit Parade · SAT','Hit Parade · GRE','Word Smart I','Word Smart II'];
+const PLANS=[7,14,20,30,60];
+const learnDaysFor=D=>D<=7?D-2:Math.round(D*.75);
+const INT=[0,6*H,20*H,3*DAY];
+const CFG=window.QASAS_CONFIG||{};
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* ---------- state ---------- */
+const LS='qasas-state-v1';
+let S={settings:{plan:20,start:todayStr(),chosen:false,resetAt:0,t:0},prog:{},logs:{}};
+Object.assign(S,lsGet(LS,{}));
+let DEVICE=lsGet('qasas-device',null);if(!DEVICE){DEVICE='d'+Math.random().toString(36).slice(2,10);lsSet('qasas-device',DEVICE)}
+S.logs[DEVICE]=S.logs[DEVICE]||{};
+const WORDS=(window.WS_LIST||[]).map(([w,g])=>({w,g}));
+const IDX=new Map(WORDS.map((o,i)=>[o.w,i]));
+let STORIES=[],CARDS={},CONTENT_V=0,WORD_STORY=new Map();
+
+/* ---------- content ---------- */
+function applyContent(batches,v){
+  const st=[],cards={};
+  for(const b of batches){for(const s of b.stories||[])st.push(s);for(const[w,c]of Object.entries(b.cards||{}))cards[w]={w,pos:c[0],def:c[1],bn:c[2],syn:c[3]||[],ant:c[4]||[],ex:c[5]||[]}}
+  st.sort((a,b)=>a.n-b.n);STORIES=st;CARDS=cards;CONTENT_V=v;
+  WORD_STORY=new Map();for(const s of st)for(const w of s.words)WORD_STORY.set(w,s.n);
+}
+async function loadJSON(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
+async function loadBundled(){
+  const man=await loadJSON('content/manifest.json');
+  const bs=await Promise.all(man.batches.map(f=>loadJSON('content/'+f)));
+  return{v:man.version,bs};
+}
+async function initContent(){
+  let best=null;
+  try{best=await loadBundled()}catch(e){}
+  try{const c=await idbGet('content');if(c&&(!best||c.v>best.v))best=c}catch(e){}
+  if(best)applyContent(best.bs,best.v);
+  refresh();checkUpdate(false);
+}
+async function checkUpdate(manual){
+  const base=CFG.contentUrl;const info=$('#contentInfo');
+  if(!base){if(manual&&info)info.textContent='No online content address is set.';return}
+  try{
+    const man=await loadJSON(base+'content/manifest.json?'+Date.now());
+    if(man.version<=CONTENT_V){if(manual&&info)info.textContent=`You have the latest content (version ${CONTENT_V}).`;return}
+    const bs=await Promise.all(man.batches.map(f=>loadJSON(base+'content/'+f+'?v='+man.version)));
+    applyContent(bs,man.version);await idbSet('content',{v:man.version,bs});refresh();
+    if(info)info.textContent=`Updated to content version ${man.version}.`;
+  }catch(e){if(manual&&info)info.textContent='Could not reach the internet. You can keep using everything already in the app.'}
+}
+// tiny IndexedDB key-value store for downloaded content (too big for localStorage)
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('qasas',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbGet(k){const db=await idb();return new Promise((res,rej)=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function idbSet(k,v){const db=await idb();return new Promise((res,rej)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
+
+/* ---------- saving and sync ---------- */
+let saveT=0,flushT=0,signedIn=false,syncErr='',firstServer=false;
+const dirtyW=new Set();let dirtySettings=false,dirtyLog=false;
+const shard=w=>'p_'+(/^[a-z]$/.test(w[0])?w[0]:'other');
+function saveLocal(){clearTimeout(saveT);saveT=setTimeout(()=>lsSet(LS,S),300)}
+function touchWord(w){dirtyW.add(w);saveLocal();schedule()}
+function schedule(){clearTimeout(flushT);flushT=setTimeout(flush,1500)}
+function flush(){
+  if(!signedIn||!window.QSync)return;
+  const groups={};for(const w of dirtyW){(groups[shard(w)]=groups[shard(w)]||{})[w]=S.prog[w]||{s:0,t:Date.now()}}dirtyW.clear();
+  for(const[k,ws]of Object.entries(groups))QSync.write(k,{w:ws}).catch(e=>{syncErr=e.code||'';updSync()});
+  if(dirtySettings){dirtySettings=false;QSync.write('settings',S.settings).catch(()=>{})}
+  if(dirtyLog){dirtyLog=false;QSync.write('log_'+DEVICE,{d:S.logs[DEVICE]}).catch(()=>{})}
+  updSync();
+}
+let pending=false;
+function updSync(){
+  const t=!window.QSync||!CFG.firebase&&!lsGet('qasas-fbcfg',null)?'This device only':!signedIn?'Not signed in':!navigator.onLine?'Offline · saved here':pending?'Syncing…':'Synced';
+  $('#syncT').textContent=t;
+  const m={'This device only':'Sync is not set up yet, so progress is saved on this device only. Everything still works offline.','Not signed in':'Sign in with the same email and password on your phone and laptop to keep them in step. Until then, progress is saved on this device.','Offline · saved here':'You are offline. Everything is saved on this device and will sync by itself when you are back online.','Syncing…':'Sending your latest progress…','Synced':'Your phone and laptop are in step.'};
+  $('#syncInfo').textContent=(m[t]||'')+(syncErr?` (Sync problem: ${syncErr})`:'');
+}
+addEventListener('online',()=>{updSync();flush();checkUpdate(false)});addEventListener('offline',updSync);
+function onRemote(docs,meta){
+  pending=meta.pending;let any=false;const remoteW={};
+  for(const{id,data:v}of docs){
+    if(id==='settings'){if((v.t||0)>(S.settings.t||0)){S.settings={...S.settings,...v};any=true}}
+    else if(id.startsWith('p_')){for(const[w,e]of Object.entries(v.w||{})){remoteW[w]=e;const c=S.prog[w];if((e.t||0)>(c?.t||0)){if(e.s)S.prog[w]={...e};else delete S.prog[w];any=true}}}
+    else if(id.startsWith('log_')){const dev=id.slice(4);if(dev!==DEVICE){S.logs[dev]=v.d||{};any=true}}
+  }
+  const ra=S.settings.resetAt||0;if(ra)for(const[w,e]of Object.entries(S.prog))if((e.t||0)<ra){delete S.prog[w];any=true}
+  if(!meta.fromCache&&!firstServer){
+    firstServer=true;
+    for(const[w,e]of Object.entries(S.prog)){const r=remoteW[w];if(!r||(e.t||0)>(r.t||0))dirtyW.add(w)}
+    const hasSettings=docs.some(d=>d.id==='settings');
+    if(S.settings.chosen&&(!hasSettings||S.settings.t>(docs.find(d=>d.id==='settings')?.data.t||0)))dirtySettings=true;
+    dirtyLog=true;flush();
+  }
+  if(any){saveLocal();refresh()}updSync();
+}
+function initSync(){
+  if(!window.QSync)return updSync();
+  const cfg=lsGet('qasas-fbcfg',null)||CFG.firebase;
+  QSync.onStatus(st=>{signedIn=st.signedIn;firstServer=false;syncErr=st.error||'';$('#acctOut').hidden=signedIn;$('#acctIn').hidden=!signedIn;$('#acctWho').textContent=signedIn?`Signed in as ${st.email}`:'';updSync();if(signedIn)flush()});
+  QSync.onData(onRemote);
+  try{QSync.start(cfg)}catch(e){syncErr=String(e.message||e)}
+  updSync();
+}
+const authMsg=e=>({'auth/invalid-credential':'Email or password is wrong.','auth/wrong-password':'Email or password is wrong.','auth/user-not-found':'No account with that email. Tap Create account.','auth/email-already-in-use':'That email already has an account. Tap Sign in.','auth/weak-password':'Use at least 6 characters.','auth/invalid-email':'That email does not look right.','auth/network-request-failed':'You need to be online to sign in the first time.'}[e?.code]||e?.message||'Something went wrong.');
+async function authDo(fn){const e=$('#email').value.trim(),p=$('#pass').value;$('#acctMsg').textContent='Please wait…';try{if(!QSync.ready)throw{message:'Sync is not set up yet. See "Sync settings" below.'};await fn(e,p);$('#acctMsg').textContent='';$('#pass').value=''}catch(err){$('#acctMsg').textContent=authMsg(err)}}
+$('#signIn').onclick=()=>authDo((e,p)=>QSync.signIn(e,p));
+$('#signUp').onclick=()=>authDo((e,p)=>QSync.signUp(e,p));
+$('#forgot').onclick=()=>authDo(e=>QSync.reset(e).then(()=>{throw{message:'Password reset email sent.'}}));
+$('#signOut').onclick=()=>QSync.signOut();
+$('#saveCfg').onclick=()=>{const t=$('#fbcfg').value;const o={};for(const k of['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId']){const m=t.match(new RegExp(k+'\\s*:\\s*["\']([^"\']+)["\']'))||t.match(new RegExp('"'+k+'"\\s*:\\s*"([^"]+)"'));if(m)o[k]=m[1]}if(!o.apiKey||!o.projectId){$('#acctMsg').textContent='That does not look like a Firebase config. It should contain apiKey and projectId.';return}lsSet('qasas-fbcfg',o);location.reload()};
+$('#checkUpd').onclick=()=>{$('#contentInfo').textContent='Checking…';checkUpdate(true)};
+
+/* ---------- progress ---------- */
+const P_=w=>S.prog[w];
+const status=w=>{const p=P_(w);return!p?0:p.s};
+function logToday(ok){const k=todayStr();const L=S.logs[DEVICE];const c=L[k]||{a:0,c:0};L[k]={a:c.a+1,c:c.c+(ok?1:0)};for(const d of Object.keys(L))if(parseDay(d)<Date.now()-60*DAY)delete L[d];dirtyLog=true;saveLocal();schedule()}
+const todayLog=()=>{const k=todayStr();let a=0,c=0;for(const L of Object.values(S.logs)){a+=L[k]?.a||0;c+=L[k]?.c||0}return{a,c}};
+function markLearned(words){const now=Date.now();for(const w of words)if(!P_(w)){S.prog[w]={s:1,b:0,d:now,r:0,x:0,lb:0,t:now,lt:now};touchWord(w)}}
+function grade(w,ok,first){
+  const now=Date.now();const p=S.prog[w]||(S.prog[w]={s:1,b:0,d:now,r:0,x:0,lb:0,t:now,lt:now});
+  if(ok){p.r++;if(first&&(now>=p.d||now-(p.lb||0)>=3*H)){p.b=Math.min(p.b+1,3);p.lb=now;p.d=now+INT[p.b];if(p.b>=3)p.s=2}}
+  else{p.x++;p.b=0;p.s=1;p.d=now;p.lb=0}
+  p.t=now;touchWord(w);logToday(ok);
+}
+function planInfo(){
+  const D=S.settings.plan,L=learnDaysFor(D);
+  const day=Math.max(1,Math.round((parseDay(todayStr())-parseDay(S.settings.start))/DAY)+1);
+  const t0=dayStart();let before=0,today=0;
+  for(const[w,e]of Object.entries(S.prog))if(IDX.has(w)){if(e.lt<t0)before++;else today++}
+  const left=Math.max(0,WORDS.length-before);
+  const target=day<=L?Math.ceil(left/Math.max(1,L-day+1)):0;
+  const phase=day<=L?'Learning phase':day<=D?'Practice phase':'Plan finished';
+  return{D,L,day,target,today,phase};
+}
+const dueWords=()=>{const now=Date.now();return Object.entries(S.prog).filter(([w,p])=>p.d<=now&&CARDS[w]).map(([w])=>w)};
+const storyDone=s=>s.words.every(w=>P_(w));
+const nextStory=()=>STORIES.find(s=>!storyDone(s));
+
+/* ---------- speech (offline) ---------- */
+function speak(t){
+  if(window.QTTS){QTTS.speak(t).catch(()=>fallback(t));return}
+  fallback(t);
+}
+function fallback(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+
+/* ---------- word sheet ---------- */
+function openSheet(w){
+  const c=CARDS[w];const st=status(w),p=P_(w);
+  const lbl=['Not started','Learning','Mastered'][st];
+  const sh=$('#sheet');
+  if(!c){const n=WORD_STORY.get(w);sh.innerHTML=`<div class="sh-top"><div><div class="sh-w" id="shW">${esc(w)}</div><p class="mut">${esc(GROUPS[WORDS[IDX.get(w)]?.g??0])}</p></div><button class="say" id="shSay" aria-label="Pronounce">${SPK}</button></div><p>${n?`This word comes in story ${n}.`:'Details for this word are not in the app yet. Tap "Check for new content" under Plan when you are online.'}</p><button class="btn" id="shClose">Close</button>`}
+  else sh.innerHTML=`<div class="sh-top"><div><div class="sh-w" id="shW">${esc(c.w)}</div><div class="mut">${esc(c.pos)}</div></div><button class="say" id="shSay" aria-label="Pronounce ${esc(c.w)}">${SPK}</button></div>
+  <div class="sh-bn">${esc(c.bn)}</div><div class="sh-def">${esc(c.def)}</div>
+  <h4>Similar words</h4><div class="chips">${c.syn.map(x=>`<span class="chip syn">${esc(x)}</span>`).join('')||'<span class="mut">None</span>'}</div>
+  <h4>Opposite words</h4><div class="chips">${c.ant.map(x=>`<span class="chip ant">${esc(x)}</span>`).join('')||'<span class="mut">None in common use</span>'}</div>
+  <h4>Examples</h4><ol>${c.ex.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+  <p class="mut" style="margin-top:16px">${lbl}${p?` · ${p.r} right, ${p.x} wrong`:''}</p>
+  <button class="btn" id="shClose" style="width:100%">Close</button>`;
+  $('#scrim').hidden=false;$('#shSay').onclick=()=>speak(w);$('#shClose').onclick=closeSheet;
+  speak(w);
+}
+function closeSheet(){$('#scrim').hidden=true}
+$('#scrim').addEventListener('click',e=>{if(e.target.id==='scrim')closeSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+
+/* ---------- navigation ---------- */
+const NAV=[['today','Today','<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],['stories','Stories','<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>'],['practice','Practice','<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>'],['words','Words','<path d="M4 6h16M4 12h16M4 18h10"/>'],['plan','Plan','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>']];
+$('#nav').innerHTML=NAV.map(([k,l,p])=>`<button data-v="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${p}</svg>${l}</button>`).join('');
+let view='today';
+function show(v){
+  view=v;if(v==='practice'&&!P){$('#pEnd').hidden=true;$('#pRun').hidden=true}
+  for(const s of document.querySelectorAll('section.view'))s.hidden=s.id!=='v-'+v;
+  const navKey=v==='reader'?'stories':v;
+  for(const b of document.querySelectorAll('#nav button')){if(b.dataset.v===navKey)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
+  if(location.hash!=='#'+navKey)history.replaceState(null,'','#'+navKey);
+  refresh();scrollTo(0,0);
+}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(P)endPractice(false);show(b.dataset.v)});
+
+/* ---------- Today ---------- */
+function renderToday(){
+  const pi=planInfo();const due=dueWords().length;
+  $('#tPhase').textContent=`Day ${Math.min(pi.day,pi.D)} of ${pi.D} · ${pi.phase}`;
+  $('#tHead').textContent=pi.target?'Today: learn new words, then review':'Today: practise and fix weak words';
+  $('#tDone').textContent=pi.today;$('#tGoal').textContent=pi.target?`of ${pi.target} new words today`:'new words today';
+  $('#tGoalBar').style.width=(pi.target?Math.min(100,pi.today/pi.target*100):100)+'%';
+  $('#tDue').textContent=due;$('#goDue').textContent=`Practise due words (${due})`;$('#goDue').disabled=!due;
+  const lg=todayLog();
+  let L=0,M=0;for(const[w,p]of Object.entries(S.prog))if(IDX.has(w))p.s===2?M++:L++;
+  const T=WORDS.length;
+  $('#tStats').innerHTML=[[L+M,'words covered'],[T-L-M,'not yet covered'],[M,'mastered'],[lg.a?Math.round(lg.c/lg.a*100)+'%':'–',`accuracy today (${lg.a} answers)`]].map(([b,s])=>`<div class="stat"><b>${b}</b><span class="mut">${s}</span></div>`).join('');
+  const bar=(m,l,t)=>`<span style="width:${m/t*100}%;background:var(--pri)"></span><span style="width:${l/t*100}%;background:var(--acc)"></span>`;
+  $('#covBar').innerHTML=bar(M,L,T||1);
+  $('#groups').innerHTML=GROUPS.map((g,i)=>{const ws=WORDS.filter(o=>o.g===i);if(!ws.length)return'';let m=0,l=0;for(const o of ws){const s=status(o.w);s===2?m++:s===1&&l++}return`<div class="grp"><span>${esc(g)}</span><div class="bar">${bar(m,l,ws.length)}</div><span class="mut">${m+l}/${ws.length}</span></div>`}).join('');
+  const weak=Object.entries(S.prog).filter(([,p])=>p.x>0).sort((a,b)=>(b[1].x-b[1].r*.3)-(a[1].x-a[1].r*.3)).slice(0,16);
+  $('#weak').innerHTML=weak.length?weak.map(([w,p])=>`<button class="chip" data-w="${esc(w)}">${esc(w)}<small>${p.x}</small></button>`).join(''):'<span class="mut">No misses yet. Words you answer wrongly will collect here.</span>';
+  const ns=nextStory();$('#goStory').disabled=!ns;$('#goStory').textContent=ns?`Read story ${ns.n}: ${ns.title}`:'All available stories read';
+}
+$('#weak').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)openSheet(b.dataset.w)});
+$('#goStory').onclick=()=>{const s=nextStory();if(s)openReader(s.n)};
+$('#goDue').onclick=()=>{show('practice');startPractice('due')};
+$('#goFree').onclick=()=>{show('practice');startPractice('free')};
+
+/* ---------- Stories ---------- */
+function renderStories(){
+  const ns=nextStory();
+  $('#nextTitle').textContent=ns?`Next: story ${ns.n}, ${ns.title}`:STORIES.length?'You have read every story in the app':'Stories are loading…';
+  $('#nextWords').textContent=ns?`New words: ${ns.words.join(', ')}`:'';
+  $('#openNext').disabled=$('#openNextCards').disabled=!ns;
+  $('#slist').innerHTML=STORIES.map(s=>{const d=storyDone(s);return`<button class="scard${d?' done':''}" data-n="${s.n}"><span class="n">${d?'✓':s.n}</span><span><b>${esc(s.title)}</b><span class="mut">${esc(s.prophet||'Story')} · ${s.words.length} words</span></span><span class="mut">›</span></button>`}).join('');
+}
+$('#slist').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)openReader(+b.dataset.n)});
+$('#openNext').onclick=()=>{const s=nextStory();if(s)openReader(s.n)};
+$('#openNextCards').onclick=()=>{const s=nextStory();if(s)openReader(s.n,true)};
+function openReader(n,cardsOnly){
+  const s=STORIES.find(x=>x.n===n);if(!s)return;show('reader');
+  $('#rMeta').textContent=`Story ${s.n}${s.prophet?' · '+s.prophet:''}`;
+  $('#rTitle').textContent=s.title;
+  $('#rKind').innerHTML=cardsOnly?'Word cards only. <button class="btn ghost" id="rToStory">Read the story instead</button>':'Tap a highlighted word to hear it and see its meaning.';
+  const tagRe=/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
+  $('#rBody').hidden=$('#rMoral').hidden=!!cardsOnly;
+  $('#rBody').innerHTML=(s.paragraphs||[]).map(p=>{
+    let out='',last=0,m;tagRe.lastIndex=0;
+    while((m=tagRe.exec(p))){out+=esc(p.slice(last,m.index));const key=(m[2]||m[1]).toLowerCase().trim();out+=`<button class="tw${status(key)?' known':''}" data-w="${esc(key)}">${esc(m[1])}</button>`;last=tagRe.lastIndex}
+    return`<p>${out+esc(p.slice(last))}</p>`}).join('');
+  $('#rMoral').textContent=s.moral||'';if(!s.moral)$('#rMoral').hidden=true;
+  $('#rWords').innerHTML=s.words.map(w=>{const c=CARDS[w];return cardsOnly&&c?`<button class="wcell" data-w="${esc(w)}" style="grid-column:1/-1"><b>${esc(w)} <span class="mut">${esc(c.pos)}</span></b><span style="color:var(--acc)">${esc(c.bn)}</span><br><span>${esc(c.def)}</span><br><span class="mut">${esc(c.ex[0]||'')}</span></button>`:`<button class="wcell" data-w="${esc(w)}"><b>${esc(w)}</b><span class="mut">${esc(c?.bn||'')}</span></button>`}).join('');
+  const done=storyDone(s);
+  $('#rActions').innerHTML=done?`<button class="btn pri" id="rCheck">Practise these ${s.words.length} words</button><button class="btn" id="rNext">Next story</button>`:`<button class="btn pri" id="rDone">I've read it, mark ${s.words.length} words as learned</button>`;
+  $('#rDone')&&($('#rDone').onclick=()=>{markLearned(s.words);openReader(s.n,cardsOnly)});
+  $('#rCheck')&&($('#rCheck').onclick=()=>{show('practice');startPractice('words',s.words)});
+  $('#rNext')&&($('#rNext').onclick=()=>{const o=nextStory();if(o)openReader(o.n,cardsOnly);else show('stories')});
+  $('#rToStory')&&($('#rToStory').onclick=()=>openReader(s.n));
+}
+$('#rBody').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)openSheet(b.dataset.w)});
+$('#rWords').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)openSheet(b.dataset.w)});
+$('#backStories').onclick=()=>show('stories');
+
+/* ---------- Practice ---------- */
+let P=null;
+const TYPE_LABEL={def:'Choose the meaning',rdef:'Which word fits this meaning?',bn:'Choose the Bangla meaning',rbn:'Which word means this?',syn:'Closest in meaning',ant:'Opposite in meaning',blank:'Fill in the blank',match:'Match each word to its meaning'};
+function learnedPool(){return Object.keys(S.prog).filter(w=>CARDS[w])}
+function buildSession(mode,words){
+  const pool=learnedPool();const now=Date.now();let list=[];
+  if(mode==='due')list=dueWords().sort((a,b)=>(S.prog[b].x-S.prog[a].x)||(S.prog[a].d-S.prog[b].d)).slice(0,25);
+  else if(mode==='weak')list=pool.filter(w=>S.prog[w].x>0).sort((a,b)=>(S.prog[b].x-S.prog[b].r*.3)-(S.prog[a].x-S.prog[a].r*.3)).slice(0,20);
+  else if(mode==='today'){const t0=dayStart();list=pool.filter(w=>S.prog[w].lt>=t0)}
+  else if(mode==='words')list=(words||[]).filter(w=>CARDS[w]);
+  else{const wt=w=>{const p=S.prog[w];return p.s===2?.3:1+2*p.x+(p.b===0?1:0)+(p.d<=now?1:0)};const cand=[...pool];while(list.length<25&&cand.length){const tot=cand.reduce((s,w)=>s+wt(w),0);let r=Math.random()*tot,i=0;for(;i<cand.length-1;i++){r-=wt(cand[i]);if(r<=0)break}list.push(cand.splice(i,1)[0])}}
+  return shuffle(list);
+}
+function renderPracticeHome(){
+  const pool=learnedPool();const t0=dayStart();
+  const modes=[['due','Due now',dueWords().length,'Words scheduled for review. Missed words first.'],['free','Free practice',Math.min(25,pool.length),'25 questions from everything you have learned, weighted toward weak words.'],['weak','Weak words',pool.filter(w=>S.prog[w].x>0).length,'Only words you have missed before.'],['today',"Today's words",pool.filter(w=>S.prog[w].lt>=t0).length,'Words you learned today.']];
+  $('#modes').innerHTML=modes.map(([k,t,c,d])=>`<button class="mode" data-m="${k}" ${c?'':'disabled'}><span class="c">${c}</span><b>${t}</b><span class="mut">${d}</span></button>`).join('')+(pool.length<4?'<p class="mut">Finish your first story to unlock practice.</p>':'');
+}
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b&&!b.disabled)startPractice(b.dataset.m)});
+function startPractice(mode,words){
+  if(learnedPool().length<4){show('practice');return}
+  const list=buildSession(mode,words);if(!list.length){renderPracticeHome();return}
+  const q=list.map(w=>({w}));
+  if(list.length>=5)for(let i=6;i<q.length;i+=8)q.splice(i,0,{match:shuffle(list).slice(0,5)});
+  P={mode,q,i:0,first:new Set(),ok:0,n:0,missed:new Set(),lastType:{}};
+  $('#pHome').hidden=true;$('#pEnd').hidden=true;$('#pRun').hidden=false;nextQ();
+}
+function distractWords(w,n){const c=CARDS[w];const all=Object.keys(CARDS).filter(x=>x!==w&&(S.prog[x]||Math.random()<.5));const same=shuffle(all.filter(x=>CARDS[x].pos===c.pos));const rest=shuffle(all.filter(x=>CARDS[x].pos!==c.pos));return[...same,...rest].slice(0,n)}
+function blankOf(w){const c=CARDS[w];const stem=w.length>4?w.replace(/(e|y)$/,''):w;const re=new RegExp('\\b'+stem.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[a-z]*\\b','i');const ok=shuffle(c.ex).find(x=>re.test(x));return ok?ok.replace(re,'_____'):null}
+function makeQ(w){
+  const c=CARDS[w];const types=['def','rdef','bn','rbn'];if(c.syn.length)types.push('syn');if(c.ant.length)types.push('ant');if(blankOf(w))types.push('blank','blank');
+  let t=pick(types.filter(x=>x!==P.lastType[w]))||'def';P.lastType[w]=t;
+  const d=distractWords(w,8);let prompt,opts,right;
+  if(t==='def'){prompt=w;right=c.def;opts=[right,...d.map(x=>CARDS[x].def)]}
+  else if(t==='bn'){prompt=w;right=c.bn;opts=[right,...d.map(x=>CARDS[x].bn)]}
+  else if(t==='rdef'){prompt=c.def;right=w;opts=[w,...d]}
+  else if(t==='rbn'){prompt=c.bn;right=w;opts=[w,...d]}
+  else if(t==='blank'){prompt=blankOf(w);right=w;opts=[w,...d]}
+  else if(t==='syn'){prompt=w;right=pick(c.syn);const own=new Set([...c.syn,...c.ant].map(x=>x.toLowerCase()));opts=[right,...shuffle(d.flatMap(x=>CARDS[x].syn)).filter(x=>!own.has(x.toLowerCase())&&x.toLowerCase()!==w)]}
+  else{prompt=w;right=pick(c.ant);const own=new Set(c.ant.map(x=>x.toLowerCase()));const trap=c.syn.length?[pick(c.syn)]:[];opts=[right,...trap,...shuffle(d.flatMap(x=>[...CARDS[x].ant,...CARDS[x].syn])).filter(x=>!own.has(x.toLowerCase())&&x.toLowerCase()!==w)]}
+  const uniq=[...new Set(opts.filter(Boolean))];const final=shuffle([right,...uniq.filter(x=>x!==right).slice(0,3)]);
+  return{w,t,prompt,opts:final,right};
+}
+function nextQ(){
+  if(P.i>=P.q.length)return endPractice(true);
+  const it=P.q[P.i];$('#pCount').textContent=`${P.i+1} / ${P.q.length}`;$('#pBar').style.width=(P.i/P.q.length*100)+'%';
+  if(it.match)return renderMatch(it.match);
+  const q=makeQ(it.w);const box=$('#pQ');box.dataset.done='';
+  const sent=q.t==='blank'||q.t==='rdef',isBn=q.t==='rbn';
+  box.innerHTML=`<div class="qkind">${TYPE_LABEL[q.t]}</div><div class="qtext${sent?' sent':''}">${isBn?`<span class="bn">${esc(q.prompt)}</span>`:esc(q.prompt)}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div><div id="fbx"></div>`;
+  box.querySelector('.opts').onclick=e=>{
+    const b=e.target.closest('.opt');if(!b||box.dataset.done==='1')return;box.dataset.done='1';
+    const ok=q.opts[+b.dataset.i]===q.right;const first=!P.first.has(q.w);P.first.add(q.w);
+    for(const x of box.querySelectorAll('.opt')){if(q.opts[+x.dataset.i]===q.right)x.classList.add('ok');x.disabled=true}
+    if(!ok){b.classList.add('no');P.missed.add(q.w);P.q.splice(Math.min(P.i+4,P.q.length),0,{w:q.w})}
+    P.n++;if(ok)P.ok++;grade(q.w,ok,first);
+    const c=CARDS[q.w];
+    $('#fbx').innerHTML=`<div class="fb"><b style="color:var(${ok?'--ok':'--bad'})">${ok?'Correct':'Not quite'}</b><div style="margin-top:6px"><b class="w">${esc(c.w)}</b> <span class="mut">${esc(c.pos)}</span> · <span style="color:var(--acc)">${esc(c.bn)}</span></div><div>${esc(c.def)}</div>${ok?'':'<div class="mut" style="margin-top:4px">This word will come back in a few questions with new options.</div>'}</div><div class="row" style="margin-top:12px"><button class="btn pri" id="pNext">Next</button><button class="btn ghost" id="pSay">Hear it</button><button class="btn ghost" id="pMore">Details</button></div>`;
+    $('#pNext').onclick=()=>{P.i++;nextQ()};$('#pSay').onclick=()=>speak(q.w);$('#pMore').onclick=()=>openSheet(q.w);$('#pNext').focus();
+  };
+}
+function renderMatch(words){
+  const box=$('#pQ');box.dataset.done='';
+  const L=shuffle(words),R=shuffle(words);let sel=null,left=words.length;const bad=new Set();
+  box.innerHTML=`<div class="qkind">${TYPE_LABEL.match}</div><p class="mut">Tap a word, then its meaning.</p><div class="match"><div>${L.map(w=>`<button class="opt" data-l="${esc(w)}">${esc(w)}</button>`).join('')}</div><div>${R.map(w=>`<button class="opt" data-r="${esc(w)}">${esc(CARDS[w].def)}</button>`).join('')}</div></div><div id="fbx"></div>`;
+  box.querySelector('.match').onclick=e=>{
+    const b=e.target.closest('.opt');if(!b||b.disabled)return;
+    if(b.dataset.l!==undefined){box.querySelectorAll('[data-l]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b.dataset.l;return}
+    if(!sel)return;const r=b.dataset.r;const lb=[...box.querySelectorAll('[data-l]')].find(x=>x.dataset.l===sel);
+    if(r===sel){lb.classList.remove('sel');lb.classList.add('ok');b.classList.add('ok');lb.disabled=b.disabled=true;const first=!P.first.has(sel);P.first.add(sel);if(!bad.has(sel)){grade(sel,true,first);P.ok++}P.n++;sel=null;
+      if(--left===0){$('#fbx').innerHTML=`<div class="row" style="margin-top:14px"><button class="btn pri" id="pNext">Next</button></div>`;$('#pNext').onclick=()=>{P.i++;nextQ()};$('#pNext').focus()}}
+    else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),600);if(!bad.has(sel)){bad.add(sel);P.missed.add(sel);grade(sel,false,!P.first.has(sel));P.first.add(sel);P.q.splice(Math.min(P.i+4,P.q.length),0,{w:sel})}}
+  };
+}
+function endPractice(finished){
+  if(!P)return;const p=P;P=null;$('#pRun').hidden=true;
+  if(!finished||!p.n){$('#pHome').hidden=false;renderPracticeHome();return}
+  const miss=[...p.missed];
+  $('#pEnd').hidden=false;$('#pEnd').innerHTML=`<h2 style="font-size:34px">Session done</h2><p class="big" style="margin:14px 0 4px">${Math.round(p.ok/p.n*100)}%</p><p class="mut">${p.ok} of ${p.n} answers correct</p>${miss.length?`<h3 class="sec">Missed this time</h3><div class="chips" id="endMiss">${miss.map(w=>`<button class="chip" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>`:''}<div class="row" style="margin-top:22px"><button class="btn pri" id="endAgain">Another round</button>${miss.length?'<button class="btn" id="endMissed">Drill the missed words</button>':''}<button class="btn ghost" id="endHome">Back to Today</button></div>`;
+  $('#endMiss')&&($('#endMiss').onclick=e=>{const b=e.target.closest('[data-w]');if(b)openSheet(b.dataset.w)});
+  $('#endAgain').onclick=()=>startPractice(p.mode==='due'&&!dueWords().length?'free':p.mode,p.mode==='words'?[...p.first]:undefined);
+  $('#endMissed')&&($('#endMissed').onclick=()=>startPractice('words',miss));
+  $('#endHome').onclick=()=>show('today');
+}
+$('#pQuit').onclick=()=>endPractice(true);
+
+/* ---------- Words ---------- */
+let wf='all',wLimit=200;
+const FILTERS=[['all','All'],['new','Not started'],['learn','Learning'],['mast','Mastered'],['weak','Missed before']];
+$('#wFilters').innerHTML=FILTERS.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
+$('#wFilters').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;wf=b.dataset.f;wLimit=200;for(const x of document.querySelectorAll('#wFilters .chip'))x.setAttribute('aria-pressed',x===b);renderWords()};
+$('#wSearch').oninput=()=>{wLimit=200;renderWords()};
+$('#wMore').onclick=()=>{wLimit+=300;renderWords()};
+function renderWords(){
+  const q=$('#wSearch').value.trim().toLowerCase();
+  const list=WORDS.filter(o=>{const s=status(o.w),p=P_(o.w);if(wf==='new'&&s)return false;if(wf==='learn'&&s!==1)return false;if(wf==='mast'&&s!==2)return false;if(wf==='weak'&&!(p&&p.x))return false;if(!q)return true;const c=CARDS[o.w];return o.w.includes(q)||(c&&((c.def+' '+c.bn).toLowerCase().includes(q)))});
+  $('#wCount').textContent=`${list.length} words`;
+  $('#wList').innerHTML=list.slice(0,wLimit).map(o=>{const s=status(o.w),p=P_(o.w),c=CARDS[o.w];return`<button class="wr" data-w="${esc(o.w)}"><span><b>${esc(o.w)}</b> <span class="mut">${c?esc(c.bn):esc(GROUPS[o.g])}</span></span><span class="pill ${['','l','m'][s]}">${['Not started','Learning','Mastered'][s]}${p&&p.x?` · ${p.x}✗`:''}</span></button>`}).join('');
+  $('#wMore').hidden=list.length<=wLimit;
+}
+$('#wList').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)openSheet(b.dataset.w)});
+
+/* ---------- Plan ---------- */
+const planBtns=sel=>PLANS.map(d=>`<button class="plan" data-d="${d}" aria-pressed="${d===sel}"><b>${d}</b><span class="mut">days · ${learnDaysFor(d)} learn + ${d-learnDaysFor(d)} practice</span></button>`).join('');
+function setSettings(ch){S.settings={...S.settings,...ch,t:Date.now()};dirtySettings=true;saveLocal();schedule();refresh()}
+function renderPlan(){
+  $('#plans').innerHTML=planBtns(S.settings.plan);
+  const pi=planInfo();$('#planSum').textContent=`${WORDS.length} words in total. With the ${pi.D}-day plan you learn about ${Math.ceil(WORDS.length/pi.L)} new words a day for ${pi.L} days, then practise for ${pi.D-pi.L} days.`;
+  if(document.activeElement!==$('#startDate'))$('#startDate').value=S.settings.start;
+  if(!$('#contentInfo').textContent)$('#contentInfo').textContent=STORIES.length?`${STORIES.length} stories and ${Object.keys(CARDS).length} word cards are stored in the app (content version ${CONTENT_V}). New content downloads by itself when you are online.`:'Loading content…';
+  updSync();
+}
+$('#plans').onclick=e=>{const b=e.target.closest('[data-d]');if(b)setSettings({plan:+b.dataset.d,chosen:true})};
+$('#startDate').onchange=e=>{if(e.target.value)setSettings({start:e.target.value})};
+$('#reset').onclick=()=>{$('#resetConfirm').hidden=false};
+$('#resetNo').onclick=()=>{$('#resetConfirm').hidden=true};
+$('#resetYes').onclick=()=>{const now=Date.now();for(const w of Object.keys(S.prog)){delete S.prog[w];dirtyW.add(w)}S.logs[DEVICE]={};dirtyLog=true;setSettings({start:todayStr(),resetAt:now});$('#resetConfirm').hidden=true};
+
+/* ---------- welcome ---------- */
+let wChoice=20;
+function maybeWelcome(){if(S.settings.chosen){$('#welcome').hidden=true;return}$('#welcome').hidden=false;$('#wPlans').innerHTML=planBtns(wChoice)}
+$('#wPlans').onclick=e=>{const b=e.target.closest('[data-d]');if(b){wChoice=+b.dataset.d;$('#wPlans').innerHTML=planBtns(wChoice)}};
+$('#wStart').onclick=()=>{setSettings({plan:wChoice,start:todayStr(),chosen:true});$('#welcome').hidden=true};
+
+/* ---------- refresh ---------- */
+function refresh(){
+  if(view==='today')renderToday();
+  else if(view==='stories')renderStories();
+  else if(view==='practice'&&!P&&$('#pEnd').hidden){$('#pHome').hidden=false;renderPracticeHome()}
+  else if(view==='words')renderWords();
+  else if(view==='plan')renderPlan();
+  maybeWelcome();
+}
+const h=location.hash.slice(1);show(['today','stories','practice','words','plan'].includes(h)?h:'today');
+initSync();initContent();
+if('serviceWorker'in navigator&&location.protocol==='https:'&&!window.Capacitor?.isNativePlatform?.())navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

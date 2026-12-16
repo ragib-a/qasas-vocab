@@ -1,0 +1,23 @@
+{
+  "name": "qasas-vocab",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "esbuild src/sync.js --bundle --minify --format=iife --target=es2019 --outfile=www/sync.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor-community/text-to-speech": "^4.1.1",
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/cli": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/literata": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "firebase": "^10.14.1"
+  },
+  "private": true
+}
