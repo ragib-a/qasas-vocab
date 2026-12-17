@@ -494,7 +494,7 @@ const nextStory=()=>STORIES.find(s=>!storyDone(s));
 
 /* ---------- speech (offline) ---------- */
 function speak(t){
-  if(window.QTTS){QTTS.speak(t).catch(()=>{fallback(t);speakNote()});return}
+  if(window.QTTS){QTTS.speak(t).catch(()=>{fallback(t);if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())speakNote()});return}
   fallback(t);
 }
 function speakNote(){
