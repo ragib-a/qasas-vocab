@@ -47,4 +47,15 @@ window.QSync = {
 
 // Offline text-to-speech: Android's own voice inside the APK, the browser's voice on the web.
 import { TextToSpeech } from '@capacitor-community/text-to-speech';
-window.QTTS = { speak: t => TextToSpeech.stop().catch(() => {}).then(() => TextToSpeech.speak({ text: t, lang: 'en-US', rate: 0.9 })) };
+// The plugin rejects any language the phone's speech engine lacks, so try each English locale the phone reports.
+window.QTTS = { speak: async t => {
+  await TextToSpeech.stop().catch(() => {});
+  let langs = [];
+  try { langs = (await TextToSpeech.getSupportedLanguages()).languages || []; } catch (e) {}
+  const cands = [...new Set(['en-US', 'en-GB', 'en-IN', 'en', ...langs.filter(l => /^en/i.test(l))])];
+  let last = null;
+  for (const lang of cands) {
+    try { return await TextToSpeech.speak({ text: t, lang, rate: 0.9 }); } catch (e) { last = e; }
+  }
+  throw last || new Error('No English voice on this phone');
+} };

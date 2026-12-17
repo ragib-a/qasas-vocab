@@ -494,8 +494,14 @@ const nextStory=()=>STORIES.find(s=>!storyDone(s));
 
 /* ---------- speech (offline) ---------- */
 function speak(t){
-  if(window.QTTS){QTTS.speak(t).catch(()=>fallback(t));return}
+  if(window.QTTS){QTTS.speak(t).catch(()=>{fallback(t);speakNote()});return}
   fallback(t);
+}
+function speakNote(){
+  if(document.getElementById('spkNote'))return;
+  const d=document.createElement('div');d.id='spkNote';d.textContent='No English voice found on this phone. Install English text-to-speech data in phone settings (Text-to-speech output).';
+  d.style.cssText='position:fixed;left:12px;right:12px;bottom:76px;z-index:99;padding:12px 14px;border-radius:12px;background:#222;color:#fff;font-size:14px;line-height:1.4';
+  document.body.appendChild(d);setTimeout(()=>d.remove(),6000);
 }
 function fallback(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';

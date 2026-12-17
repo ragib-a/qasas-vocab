@@ -1,5 +1,5 @@
 // Offline support for the web version: every file is kept on the device after the first visit.
-const CACHE = 'qasas-v3';
+const CACHE = 'qasas-v4';
 const CORE = ['./', 'index.html', 'config.js', 'words.js', 'sync.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'fonts/chivo-latin-400-normal.woff2', 'fonts/chivo-latin-500-normal.woff2', 'fonts/chivo-latin-700-normal.woff2', 'fonts/chivo-mono-latin-400-normal.woff2', 'fonts/chivo-mono-latin-500-normal.woff2',
 'content/manifest.json'];
